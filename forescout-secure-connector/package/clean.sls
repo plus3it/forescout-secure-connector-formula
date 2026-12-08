@@ -4,6 +4,9 @@
 
 {%- from tplroot ~ "/map.jinja" import mapdata as forescout with context %}
 
+include:
+  - {{ sls_service_clean }}
+
 ForeScout SecureConnector Removed:
   cmd.run:
     - name: {{ forescout.package.uninstall_cmd }}
