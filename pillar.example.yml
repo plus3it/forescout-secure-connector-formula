@@ -1,14 +1,16 @@
 ---
 forescout-secure-connector:
   lookup:
-    # REQUIRED pillar keys
     package:
+      # REQUIRED pillar keys
       archive:
         source: https://url/to/forescout/archive.tgz
         source_hash: source_hash_url_or_value
 
-    # OPTIONAL pillar keys
-    package:
+        # Directory where the archive will be extracted
+        extract_directory: {{ salt.config.get('cachedir') }}/files/base/forescout-secure-connector/package/archive/forescout
+
+      # OPTIONAL pillar keys
       # Location where forescout will be installed on the system
       install_dir: /usr/lib/forescout
 
@@ -23,10 +25,6 @@ forescout-secure-connector:
 
       # Command that tests whether to run the forescout uninstall command
       uninstall_test: test -x /usr/lib/forescout/Uninstall.sh
-
-      archive:
-        # Directory where the archive will be extracted
-        extract_directory: {{ salt.config.get('cachedir') }}/files/base/forescout-secure-connector/package/archive/forescout
 
       daemon:
         # Name of the daemon package required by forescout

@@ -11,18 +11,24 @@ sections below for a description of the pillar keys.
 
 -   [forescout-secure-connector](#forescout-secure-connector)
 -   [forescout-secure-connector.clean](#forescout-secure-connector.clean)
+-   [forescout-secure-connector.config](#forescout-secure-connector.config)
 -   [forescout-secure-connector.package](#forescout-secure-connector.package)
 -   [forescout-secure-connector.service](#forescout-secure-connector.service)
 
 ### forescout-secure-connector
 
-Executes the `package` and `service` states to install and manage the ForeScout
-Secure Connector.
+Executes the `package`, `service`, and `config` states to install and manage the
+ForeScout Secure Connector.
 
 ### forescout-secure-connector.clean
 
 The `clean` state will remove all ForeScout Secure Connector components that are
 managed by this formula.
+
+### forescout-secure-connector.config
+
+The `config` state creates the `/var/log/forescout` log directory, links it from
+`/usr/lib/forescout/bin/log`, and sets root ownership on `/usr/lib/forescout`.
 
 ### forescout-secure-connector.package
 
@@ -187,7 +193,7 @@ Name of the `daemon` package required by forescout.
 
 >**Required**: `False`
 >
->**Default**: `/root/forescout`
+>**Default**: `daemon`
 
 **Example**:
 
@@ -219,7 +225,7 @@ forescout-secure-connector:
         source: https://url/to/daemon/pkg.rpm
 ```
 
-### `forescout-secure-connector:lookup:package:daemon:source`
+### `forescout-secure-connector:lookup:service:name`
 
 Name of the ForeScout Secure Connector service
 
